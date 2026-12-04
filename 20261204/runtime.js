@@ -962,7 +962,7 @@
       return target && target.closest('.overview, .notes-overlay, .thumb, button, a, input, textarea, select, [data-no-slide-nav]');
     }
 
-    deck.addEventListener('contextmenu', function (e) {
+    document.addEventListener('contextmenu', function (e) {
       if (e.button !== 2 || isNavigationControl(e.target)) return;
       e.preventDefault();
       go(idx - 1);
@@ -971,7 +971,7 @@
     let touchStart = null;
     let ignoreClickUntil = 0;
 
-    deck.addEventListener('touchstart', function (e) {
+    document.addEventListener('touchstart', function (e) {
       if (e.touches.length !== 1 || isNavigationControl(e.target)) {
         touchStart = null;
         return;
@@ -980,7 +980,7 @@
       touchStart = { x: touch.clientX, y: touch.clientY };
     }, { passive: true });
 
-    deck.addEventListener('touchend', function (e) {
+    document.addEventListener('touchend', function (e) {
       if (!touchStart || isNavigationControl(e.target)) return;
       const touch = e.changedTouches[0];
       const moved = Math.abs(touch.clientX - touchStart.x) > 14 || Math.abs(touch.clientY - touchStart.y) > 14;
@@ -990,7 +990,7 @@
       go(idx + 1);
     }, { passive: true });
 
-    deck.addEventListener('click', function (e) {
+    document.addEventListener('click', function (e) {
       if (Date.now() < ignoreClickUntil) return;
       if (isNavigationControl(e.target)) return;
       go(idx + 1);
